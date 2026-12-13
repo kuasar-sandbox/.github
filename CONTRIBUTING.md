@@ -43,7 +43,9 @@ git fetch upstream
 git switch -c <topic> upstream/main
 ```
 
-Commit and push the topic branch to your Fork, then open a pull request against the owning upstream branch through GitHub. Do not put credentials in a remote URL. A pull request does not need organization membership to be opened or reviewed. Automatic Integration E2E separately requires a ready same-repository candidate or an active-organization-member Fork author; a maintainer rerun does not grant a non-member author admission. After reviewing exact commits, maintainers can follow the [attribution-preserving reception procedure](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/CONTRIBUTING.md#ci-eligibility-and-external-contributions), recording the original PR and testing the adopted candidate through normal repository rules. Subsequent external commits need fresh review and validation.
+Commit and push the topic branch to your Fork, then open a pull request against the owning upstream branch through GitHub. Do not put credentials in a remote URL.
+
+CI starts automatically on ready PRs from any public fork or the upstream repository. You need neither organization membership nor maintainer approval to start CI. Push updates to the same branch to run CI again on the original PR. Drafts wait until you mark them ready for review.
 
 To update an unchanged Fork default branch, use a fast-forward:
 
@@ -71,13 +73,13 @@ Do not put credentials, customer data, private infrastructure details, or unreda
 - Preserve existing copyright, attribution, NOTICE, SPDX, and third-party license declarations.
 - Do not commit generated reports, caches, credentials, private data, or local build artifacts unless the repository explicitly requires them.
 
-For a cross-repository change, open reviewable companion pull requests and link them in both directions. Record the exact companion repository, pull-request number, branch, and commit used for integration validation. Do not assume that merging one repository silently updates another.
+For a cross-repository change, open reviewable companion pull requests and link them in both directions. Companion PRs may also come from public forks. CI verifies each companion's current base, head and integration commit. Record the exact companion repository, pull-request number, branch, and commit used for integration validation. Do not assume that merging one repository silently updates another.
 
 ## Validation
 
 Run the repository's documented unit, race, static-analysis, and build checks that apply to the change. Tests requiring KVM, root, eBPF, systemd, external storage, or the complete source workspace must state those prerequisites and must not report a skipped suite as a completed validation.
 
-Kuasar Sandbox uses privileged Integration E2E for selected changes. Public Fork pull requests remain available for ordinary review, but untrusted Fork code is not admitted to a privileged runner merely because somebody approved the pull request. After review, a maintainer can preserve the contributor's authorship while preparing an exact organization-repository candidate; that candidate must pass the normal merge gate. Before execution, CI operators must verify that candidate code cannot access release credentials, source-materialization tokens, persistent Runner credentials or another task's writable state. Separate runner labels or root filesystems alone do not establish that boundary. If the execution environment cannot meet these requirements, keep privileged candidate execution blocked and coordinate the environment repair; do not treat a skipped test as acceptance. See the [central CI contract](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/docs/ci.md) for exact admission, companion declarations and integration-commit validation.
+Kuasar Sandbox uses privileged Integration E2E for selected changes. All PRs must pass the required checks on the current integration commit before merge. Before execution, CI operators must verify that candidate code cannot access release credentials, source-materialization tokens, persistent Runner credentials or another task's writable state. Separate runner labels or root filesystems alone do not establish that boundary. If the execution environment cannot meet these requirements, block privileged execution until the environment is repaired. A skipped required test blocks acceptance. See the [central CI contract](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/docs/ci.md) for exact admission, companion declarations and integration-commit validation.
 
 ## Documentation changes
 
