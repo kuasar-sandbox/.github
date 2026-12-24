@@ -7,6 +7,7 @@ body:
     attributes:
       value: |
         Use this form for changes to ownership boundaries, public interfaces, formats, trust models, deployment contracts, or multiple repositories. Start from the user need and keep the proposed change minimal.
+        File cross-component RFCs in kuasar-sandbox/kuasar-sandbox. Wait for a maintainer to explicitly accept the design and scope in the issue before starting implementation or opening an implementation PR, including a draft.
   - type: textarea
     id: problem
     attributes:
@@ -29,7 +30,7 @@ body:
     id: ownership
     attributes:
       label: Affected repositories and ownership boundaries
-      description: Explain why the proposal cannot remain component-local.
+      description: Identify the owning component and explain any changes to responsibilities across repositories.
     validations:
       required: true
   - type: textarea

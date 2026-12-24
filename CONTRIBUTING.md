@@ -13,7 +13,26 @@ Thank you for helping improve Kuasar Sandbox. This guide provides the organizati
 | eBPF vSwitch, network allocation, isolation, tunnel, or external policy-gateway integration | `kuasar-sandbox/connector` |
 | Guest kernel, runtime bundle, init environment, or flatten-ctl image-building tools | `kuasar-sandbox/guest-runtime` |
 
-Use the project repository for a cross-component design discussion, but implement each component-owned change in its own repository.
+## Issues and proposals
+
+**Open a proposal issue for discussion first** if you plan to do any of the following.
+
+- Add a feature, even if it is optional or disabled by default.
+- Change a public API, CLI, configuration option, default behavior or compatibility guarantee.
+- Change the architecture, component responsibilities, cross-component behavior or protocols.
+- Change a persisted format, data lifecycle, trust boundary, deployment requirement or upgrade path.
+
+**You can submit a PR directly** for documentation, tests, a focused fix that restores agreed behavior, or a behavior-preserving internal refactor. If a fix also changes a contract listed above, propose that change first.
+
+Search existing issues and reuse a matching proposal. Discuss a single-component change in its owning repository. For cross-component work, open one RFC in the [project repository](https://github.com/kuasar-sandbox/kuasar-sandbox/issues). Submit each implementation PR in the repository that owns the code.
+
+Explain the use case and why existing behavior falls short. Outline the smallest viable change, its scope and alternatives, and the responsibilities of each affected component. Cover compatibility, security, deployment impact and how to verify the result.
+
+**Wait for a maintainer to explicitly accept the design and scope in the issue before starting implementation or opening an implementation PR, including a draft.** Link the proposal and the acceptance decision in every implementation PR. Passing CI does not count as proposal acceptance.
+
+Target `main` for new features. Use supported release branches for maintenance fixes.
+
+Do not put credentials, customer data, private infrastructure details, or unredacted production logs in an issue. Report vulnerabilities through the project repository's private security channel.
 
 ## Workspace
 
@@ -58,16 +77,10 @@ git push origin main
 
 If the fast-forward refuses because your Fork `main` contains work, preserve that work and reconcile it on a topic branch. Do not make `reset --hard` or a force-push of Fork `main` the default synchronization procedure. Rebase or merge a topic branch when appropriate for the repository, and use `--force-with-lease` only for a topic branch whose history you intentionally own.
 
-## Issues and proposals
-
-Search existing issues before opening a new one. Describe the user problem and desired behavior before prescribing a large implementation. For architecture or cross-component changes, include goals, non-goals, affected ownership boundaries, compatibility implications, deployment impact, security considerations, and the smallest viable change.
-
-Do not put credentials, customer data, private infrastructure details, or unredacted production logs in an issue. Report vulnerabilities through the project repository's private security channel.
-
 ## Pull requests
 
 - Base work on the latest appropriate target branch (`main`, or a supported `release/vMAJOR.MINOR.x` maintenance line) and keep the pull request focused.
-- Link the owning issue when one exists.
+- Link the accepted proposal and decision when required. For other changes, link any relevant issue.
 - Separate unrelated cleanup and functional changes.
 - Explain the rationale, user-visible behavior, validation performed, and intentionally excluded scope.
 - Preserve existing copyright, attribution, NOTICE, SPDX, and third-party license declarations.
