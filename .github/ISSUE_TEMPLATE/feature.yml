@@ -6,7 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Lead with the user problem and desired outcome. Large or cross-component designs should use the RFC form.
+        Lead with the user problem and desired outcome. Use the RFC form for large designs, and file cross-component RFCs in kuasar-sandbox/kuasar-sandbox.
+        Wait for a maintainer to explicitly accept the design and scope here before starting implementation or opening an implementation PR, including a draft.
   - type: dropdown
     id: scope
     attributes:

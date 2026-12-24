@@ -4,7 +4,8 @@
 
 ## Rationale
 
-<!-- Why is this the smallest appropriate change? Link the owning issue or design. -->
+<!-- Why is this the smallest appropriate change? Link any relevant issue.
+If CONTRIBUTING.md requires a proposal, wait for a maintainer to accept the design and scope before opening even a draft PR. Link the proposal and the acceptance decision here. -->
 
 ## Validation
 
