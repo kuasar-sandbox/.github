@@ -1,17 +1,26 @@
-[English](README.md) | [简体中文](README_zh.md)
+[English](https://github.com/kuasar-sandbox/.github/blob/main/profile/README.md) | [简体中文](https://github.com/kuasar-sandbox/.github/blob/main/profile/README_zh.md)
 
 # Kuasar Sandbox
 
-**Kuasar Sandbox 是面向 AI Agent、Serverless 与强化学习工作负载的生产级 MicroVM 沙箱平台。**
+**面向有状态 AI Agent 的自托管 MicroVM 沙箱。**
 
-项目将独立 Guest Kernel 隔离、快照驱动的生命周期管理、灵活的本地与远程数据路径、高密资源治理和沙箱级网络结合起来，提供快照模板实例化、有状态暂停恢复和按需数据访问。公开 API 兼容 E2B SDK；同一套组件既可部署在单节点，也可组装为多节点集群。
+在自己的 Linux 基础设施上，通过具有独立 Guest 内核的 MicroVM 执行 Agent 生成的代码。使用内存快照暂停、恢复沙箱时保留进程内存和文件，复用模板，并按需加载镜像与快照数据。支持 E2B Python SDK，可部署在单节点或多节点集群，也适用于 Serverless 和强化学习工作负载。
+
+[**用 Docker 快速体验**](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/docs/quickstart_zh.md) · [**E2B SDK 示例**](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/docs/sandboxes_zh.md) · [运行 Workbench E2B 演示](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/test/demo/DEMO_zh.md) · [稳定版发布](https://github.com/kuasar-sandbox/kuasar-sandbox/releases/latest)
+
+**[v0.4.0](https://github.com/kuasar-sandbox/kuasar-sandbox/releases/tag/release-v0.4.0)：** 单节点部署的 Live Export 支持在远程 Checkpoint 尚未完整复制时启动沙箱。目标端完成本地化前应保持源端可用，适用范围及升级要求详见发布说明。
+
+- 在 Agent 多轮任务之间保留状态，包括进程内存及可写磁盘状态。
+- 从可复用的只读模板创建独立沙箱，按需加载数据。
+- 在自己的基础设施上管理节点资源、网络隔离及出入口。
+
+Docker 快速体验可在具备 KVM 的 Linux 主机上运行真实 MicroVM；SDK 访问需要配置服务。如果项目对你有帮助，欢迎给[主仓点个 Star](https://github.com/kuasar-sandbox/kuasar-sandbox)，关注后续进展。
 
 ## 从这里开始
 
 - [项目总览与源码工作区](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/README_zh.md)
-- [快速开始](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/docs/quickstart_zh.md)
 - [系统架构](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/docs/architecture_zh.md)
-- [Stable 发行通道](https://github.com/kuasar-sandbox/kuasar-sandbox/releases/latest)
+- [部署](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/docs/deployment_zh.md)与[性能测量方法](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/docs/performance_zh.md)
 - [使用问题与设计讨论](https://github.com/kuasar-sandbox/kuasar-sandbox/discussions)
 - [私密安全报告](https://github.com/kuasar-sandbox/kuasar-sandbox/security)
 

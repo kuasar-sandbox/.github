@@ -1,17 +1,26 @@
-[English](README.md) | [简体中文](README_zh.md)
+[English](https://github.com/kuasar-sandbox/.github/blob/main/profile/README.md) | [简体中文](https://github.com/kuasar-sandbox/.github/blob/main/profile/README_zh.md)
 
 # Kuasar Sandbox
 
-**Kuasar Sandbox is a production-ready MicroVM sandbox platform for AI agents, serverless workloads, and reinforcement-learning environments.**
+**Self-hosted MicroVM sandboxes for stateful AI agents.**
 
-It combines independent guest-kernel isolation with snapshot-based lifecycle management (template instantiation and stateful pause/resume), on-demand access through flexible local and remote data paths, high-density resource governance, and sandbox-level networking. The public API is compatible with the E2B SDK, and the same components can be deployed on a single node or assembled into a multi-node cluster.
+Run agent-generated code in independent Guest kernels on your own Linux infrastructure. Keep an agent's process memory and files across pause/resume with memory snapshots, reuse templates and load image and snapshot data on demand. Kuasar Sandbox supports the E2B Python SDK, single-node or multi-node deployment, and also serves serverless and reinforcement-learning workloads.
+
+[**Get started with Docker**](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/docs/quickstart.md) · [**E2B SDK examples**](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/docs/sandboxes.md) · [Run the Workbench E2B demo](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/test/demo/DEMO.md) · [Stable releases](https://github.com/kuasar-sandbox/kuasar-sandbox/releases/latest)
+
+**[v0.4.0](https://github.com/kuasar-sandbox/kuasar-sandbox/releases/tag/release-v0.4.0):** Live Export on standalone nodes can start a sandbox from a remote checkpoint before the entire copy arrives. Keep the source available until the intended consumers finish localizing; see the release notes for scope and upgrade requirements.
+
+- Preserve agent state between turns, including process memory and writable disk state.
+- Start independent sandboxes from reusable read-only templates, loading data as needed.
+- Manage node resources, network isolation, ingress and egress on your own infrastructure.
+
+The Docker Quick Start runs a real MicroVM on a Linux host with KVM; SDK access requires a configured service. If Kuasar Sandbox is useful to your work, [star the main repository](https://github.com/kuasar-sandbox/kuasar-sandbox) to follow its development.
 
 ## Start here
 
 - [Project overview and source workspace](https://github.com/kuasar-sandbox/kuasar-sandbox)
-- [Quick Start](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/docs/quickstart.md)
 - [Architecture](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/docs/architecture.md)
-- [Stable release channel](https://github.com/kuasar-sandbox/kuasar-sandbox/releases/latest)
+- [Deployment](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/docs/deployment.md) and [performance methodology](https://github.com/kuasar-sandbox/kuasar-sandbox/blob/main/docs/performance.md)
 - [Questions and design discussions](https://github.com/kuasar-sandbox/kuasar-sandbox/discussions)
 - [Private security reporting](https://github.com/kuasar-sandbox/kuasar-sandbox/security)
 
